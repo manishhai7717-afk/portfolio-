@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manish — Trees ID Card</title>
+    <meta name="description" content="A digital botanical ID card for Manish, a student of Malla Reddy (MR) Deemed to be University, Hyderabad.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2329523d'/%3E%3Cpath d='M15 24c4.5 0 8-3.4 8-8 0-3-1-5.6-1.8-7.2-1.8 1.6-3.4 1.8-6.4 2.4C11.4 11.9 9 14.5 9 18c0 3.3 2.7 6 6 6Z' fill='none' stroke='%23f4f7f2' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 25c2.2-1.4 4.2-3.4 6.5-6.5' fill='none' stroke='%23f4f7f2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('trees-card-theme');
+                const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', saved || preferred);
+            } catch {
+                const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', preferred);
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="stage">
+        <div class="card-toolbar">
+            <span class="toolbar-code">NO. 001 / Student </span>
+            <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme" aria-pressed="true" title="Switch theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <section class="card-scene" aria-label="Interactive ID card">
+            <div class="card-flipper is-flipped" id="card-flipper">
+                <!-- Front of ID card -->
+                <article class="card card-front" id="card-front" aria-label="Manish Trees ID card front" aria-hidden="true" inert="">
+                    <header class="card-banner">
+                        <img src="tress.jpeg" alt="" class="banner-photo" aria-hidden="true" decoding="async">
+                        <div class="banner-scrim" aria-hidden="true"></div>
+                        <div class="banner-top">
+                            <span class="banner-label">STUDENT PASS</span>
+                            <button type="button" id="flip-to-back" class="banner-action" aria-label="Flip card to view pass details">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"></path>
+                                    <path d="M21 3v5h-5"></path>
+                                    <path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"></path>
+                                    <path d="M3 21v-5h5"></path>
+                                </svg>
+                                <span>Pass Info</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="avatar-wrap">
+                        <img src="tress.jpeg" alt="Tree canopy framed against an overcast sky" width="104" height="104" class="avatar-img" decoding="async">
+                    </div>
+
+                    <div class="card-body">
+                        <div class="identity">
+                            <h1 class="name">Manish</h1>
+                            <p class="role">Student</p>
+                            <p class="holder">Manish's personal ID Card</p>
+                        </div>
+
+                        <address class="details">
+                            <div class="detail-row">
+                                <span class="detail-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </span>
+                                <a id="email-link" href="mailto:trees@gmail.com" class="detail-link">
+                                    <span class="detail-meta">Email</span>
+                                    <span class="detail-value">manishhai7717@gmail.com</span>
+                                </a>
+                                <button type="button" id="copy-email" class="copy-btn" data-copy="trees@gmail.com" data-label="Email address" aria-label="Copy email address" title="Copy email">
+                                    <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="detail-row">
+                                <span class="detail-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </span>
+                                <a id="phone-link" href="tel:+919999999999" class="detail-link">
+                                    <span class="detail-meta">Phone</span>
+                                    <span class="detail-value">+91 8374551807</span>
+                                </a>
+                                <button type="button" id="copy-phone" class="copy-btn" data-copy="+919999999999" data-label="Phone number" aria-label="Copy phone number" title="Copy phone">
+                                    <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="detail-row">
+                                <span class="detail-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <a id="location-link" href="https://earth.google.com/web/@-19.62133604,-53.12582918,-2190.28435414a,10681956.49631381d,60y,129.13399974h,0t,0r/data=CgRCAggBQgIIAEoNCP___________wEQAA" target="_blank" rel="noopener noreferrer" class="detail-link">
+                                    <span class="detail-meta">Location</span>
+                                    <span class="detail-value">HYDERABAD</span>
+                                </a>
+                                <span class="row-arrow" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                        </address>
+
+                        <!-- Replace href="#" with your real profile URLs when ready -->
+                        <nav class="socials" aria-label="Social profiles">
+                            <a id="social-linkedin" href="https://www.linkedin.com/in/manish-patel-2b3969379/" class="social-btn" data-social="LinkedIn" rel="noopener noreferrer" <a="">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM20.44 13.02c0-3.27-1.74-4.79-4.07-4.79-1.88 0-2.72 1.03-3.19 1.76V8.5H9.81c.04.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.9h3.44v-6.48z"></path>
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a id="social-github" href="https://github.com/manishhai7717-afk" class="social-btn" data-social="GitHub" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a id="social-hackerrank" href="https://www.hackerrank.com/profile/manishhai7717" class="social-btn" data-social="HackerRank" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2 3.3 7v10L12 22l8.7-5V7L12 2zm3.55 14.37h-1.88v-3.51h-3.34v3.51H8.45V7.63h1.88v3.49h3.34V7.63h1.88v8.74z"></path>
+                                </svg>
+                                <span>HackerRank</span>
+                            </a>
+                        </nav>
+                    </div>
+                </article>
+
+                <!-- Back of ID card -->
+                <article class="card card-back" id="card-back" aria-label="Manish  ID card back" aria-hidden="false">
+                    <header class="back-header">
+                        <div class="back-brand">
+                            <span class="leaf-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="back-title">Pass</h2>
+                                <p class="back-subtitle"></p>
+                            </div>
+                        </div>
+                        <button type="button" id="flip-to-front" class="ghost-btn" aria-label="Flip back to front of card">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6"></path>
+                            </svg>
+                            <span>Front</span>
+                        </button>
+                    </header>
+
+                    <dl class="pass-grid">
+                        <div class="pass-item">
+                            <dt>Holder</dt>
+                            <dd>Manish</dd>
+                        </div>
+                        <div class="pass-item">
+                            <dt>Pass ID</dt>
+                            <dd class="mono">Student-001</dd>
+                        </div>
+                        <div class="pass-item">
+                            <dt>Gender</dt>
+                            <dd>Male</dd>
+                        </div>
+                        <div class="pass-item">
+                            <dt>Title</dt>
+                            <dd>Student of MRDU</dd>
+                        </div>
+                        <div class="pass-item">
+                            <dt>Residence</dt>
+                            <dd>HYderabd</dd>
+                        </div>
+                        <div class="pass-item">
+                            <dt>College</dt>
+                            <dd>Malla Reddy (MR) Deemed to be University</dd>
+                        </div>
+                    </dl>
+
+                    <p class="pass-note"></p>
+
+                    <div class="pass-footer">
+                        <div class="barcode-wrap" aria-hidden="true">
+                            <div class="barcode"></div>
+                            <span class="barcode-text">001 ·Manish · Student · MRDU </span>
+                        </div>
+                        <button type="button" id="copy-summary" class="primary-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Card Details</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">Dark theme enabled</div>
+
+    <script src="./script.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body>
+</html>
